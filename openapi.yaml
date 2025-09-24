@@ -1,0 +1,2009 @@
+openapi: 3.0.0
+info:
+  title: osopromadze/Spring-Boot-Blog-REST-API
+  version: 1.0.0
+  description: osopromadze/Spring-Boot-Blog-REST-API
+servers:
+- url: http://localhost:8080
+  description: Local development server
+paths:
+  /api/albums:
+    get:
+      tags:
+      - AlbumController
+      summary: getAllAlbums
+      description: 获取所有相册的分页数据，支持自定义页码和每页大小，默认使用预设值，返回分页响应结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#getAllAlbums
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PagedResponse'
+      deprecated: false
+    post:
+      tags:
+      - AlbumController
+      summary: addAlbum
+      description: 这是一个Spring Boot的POST接口，需要USER角色权限，接收有效的AlbumRequest请求体和当前用户信息，调用albumService添加相册并返回响应实体。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#addAlbum
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.request.AlbumRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/albums/{id}:
+    get:
+      tags:
+      - AlbumController
+      summary: getAlbum
+      description: 这是一个Spring Boot的GET接口，通过ID查询相册信息，返回相册对象。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#getAlbum
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - AlbumController
+      summary: updateAlbum
+      description: 这是一个Spring Boot的PUT接口，用于更新相册信息。需要USER或ADMIN权限，接收相册ID和新数据，返回更新后的相册信息。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#updateAlbum
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.request.AlbumRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - AlbumController
+      summary: deleteAlbum
+      description: 删除相册的API端点，需USER或ADMIN权限，接收相册ID和当前用户信息，返回操作结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#deleteAlbum
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/albums/{id}/photos:
+    get:
+      tags:
+      - AlbumController
+      summary: getAllPhotosByAlbum
+      description: 获取指定相册的照片分页列表，支持自定义页码和每页数量，默认使用预设值。返回分页响应和HTTP状态码200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AlbumController#getAllPhotosByAlbum
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/auth/signin:
+    post:
+      tags:
+      - AuthController
+      summary: authenticateUser
+      description: 这是一个用户登录接口，验证用户名密码后生成JWT令牌返回。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AuthController#authenticateUser
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.LoginRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/auth/signup:
+    post:
+      tags:
+      - AuthController
+      summary: registerUser
+      description: 用户注册接口，检查用户名和邮箱是否重复，处理用户信息并分配角色，返回注册结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.AuthController#registerUser
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.SignUpRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/categories:
+    get:
+      tags:
+      - CategoryController
+      summary: getAllCategories
+      description: 获取所有分类的分页数据，支持自定义页码和每页大小，默认使用预设值。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CategoryController#getAllCategories
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PagedResponse'
+      deprecated: false
+    post:
+      tags:
+      - CategoryController
+      summary: addCategory
+      description: 这是一个Spring Boot控制器方法，使用@PostMapping处理POST请求，要求用户具有USER角色。方法接收有效的Category对象和当前用户信息，调用服务层添加分类并返回响应实体。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CategoryController#addCategory
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Category'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/categories/{id}:
+    get:
+      tags:
+      - CategoryController
+      summary: getCategory
+      description: 这是一个Spring Boot的GET接口，通过ID查询分类信息，返回Category对象。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CategoryController#getCategory
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - CategoryController
+      summary: updateCategory
+      description: 这是一个Spring Boot的PUT接口，路径为"/{id}"，需要USER或ADMIN权限。它接收ID和Category对象，验证后调用服务更新分类，返回响应实体。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CategoryController#updateCategory
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Category'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - CategoryController
+      summary: deleteCategory
+      description: 这是一个删除分类的API接口，需要USER或ADMIN权限，接收分类ID和当前用户信息，调用服务层执行删除操作并返回响应。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CategoryController#deleteCategory
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts/{postId}/comments:
+    get:
+      tags:
+      - CommentController
+      summary: getAllComments
+      description: 获取指定帖子的分页评论列表，默认页码和大小，返回分页响应和状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CommentController#getAllComments
+      parameters:
+      - in: path
+        name: postId
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    post:
+      tags:
+      - CommentController
+      summary: addComment
+      description: 这是一个Spring Boot的POST接口，需要USER角色权限，用于添加评论。接收评论请求、文章ID和当前用户信息，返回新创建的评论及201状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CommentController#addComment
+      parameters:
+      - in: path
+        name: postId
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.CommentRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts/{postId}/comments/{id}:
+    get:
+      tags:
+      - CommentController
+      summary: getComment
+      description: 这是一个Spring Boot的GET接口，通过postId和id获取评论详情，返回Comment对象和HTTP状态200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CommentController#getComment
+      parameters:
+      - in: path
+        name: postId
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - CommentController
+      summary: updateComment
+      description: 这是一个Spring Boot的PUT接口，用于更新评论。需要USER或ADMIN权限，接收postId、id和评论请求，返回更新后的评论。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CommentController#updateComment
+      parameters:
+      - in: path
+        name: postId
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.CommentRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - CommentController
+      summary: deleteComment
+      description: 删除评论接口，需USER或ADMIN权限，接收postId和评论id，返回操作结果及状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.CommentController#deleteComment
+      parameters:
+      - in: path
+        name: postId
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/photos:
+    get:
+      tags:
+      - PhotoController
+      summary: getAllPhotos
+      description: 获取所有照片的分页响应，默认页码和大小由常量定义。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PhotoController#getAllPhotos
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PagedResponse'
+      deprecated: false
+    post:
+      tags:
+      - PhotoController
+      summary: addPhoto
+      description: 这是一个Spring Boot控制器方法，允许具有USER角色的用户通过POST请求上传照片，返回包含照片信息的响应和200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PhotoController#addPhoto
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PhotoRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/photos/{id}:
+    get:
+      tags:
+      - PhotoController
+      summary: getPhoto
+      description: 这是一个Spring MVC的GET请求处理方法，通过ID获取照片信息并返回200状态码的响应。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PhotoController#getPhoto
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - PhotoController
+      summary: updatePhoto
+      description: 这是一个PUT接口，路径包含ID参数，需USER或ADMIN权限。接收PhotoRequest请求体，验证后调用photoService更新照片，返回PhotoResponse和200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PhotoController#updatePhoto
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PhotoRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - PhotoController
+      summary: deletePhoto
+      description: 删除照片的API接口，需USER或ADMIN权限，接收照片ID和当前用户信息，返回操作结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PhotoController#deletePhoto
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts:
+    get:
+      tags:
+      - PostController
+      summary: getAllPosts
+      description: 这是一个Spring MVC的GET请求处理方法，用于分页获取所有帖子。方法接收页码和每页大小参数，默认值由常量定义，返回分页响应结果和HTTP
+        200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#getAllPosts
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    post:
+      tags:
+      - PostController
+      summary: addPost
+      description: 这是一个Spring Boot控制器方法，允许具有USER角色的用户创建帖子。方法接收有效的帖子请求和当前用户信息，调用服务层添加帖子，并返回201状态码及帖子响应。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#addPost
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PostRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts/category/{id}:
+    get:
+      tags:
+      - PostController
+      summary: getPostsByCategory
+      description: 通过分类ID获取分页文章列表，支持自定义页码和每页数量，默认使用预设值，返回分页结果和成功状态。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#getPostsByCategory
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts/tag/{id}:
+    get:
+      tags:
+      - PostController
+      summary: getPostsByTag
+      description: 获取指定标签的分页文章列表，参数包括页码、每页大小和标签ID，返回分页结果和成功状态。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#getPostsByTag
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/posts/{id}:
+    get:
+      tags:
+      - PostController
+      summary: getPost
+      description: 这是一个Spring Boot的GET接口，通过ID获取帖子信息，返回HTTP状态码200和帖子数据。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#getPost
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - PostController
+      summary: updatePost
+      description: 这是一个Spring Boot的PUT接口，用于更新帖子。需要USER或ADMIN权限，接收ID、新帖子内容和当前用户信息，返回更新后的帖子及200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#updatePost
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.PostRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - PostController
+      summary: deletePost
+      description: 这是一个删除帖子的API端点，需要USER或ADMIN权限，接收帖子ID和当前用户信息，返回操作结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.PostController#deletePost
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/tags:
+    get:
+      tags:
+      - TagController
+      summary: getAllTags
+      description: 获取所有标签的分页列表，支持自定义页码和每页大小，默认使用预设值，返回HTTP状态200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TagController#getAllTags
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    post:
+      tags:
+      - TagController
+      summary: addTag
+      description: 这是一个Spring Boot的POST接口，需要USER角色权限，接收有效的Tag对象和当前用户信息，调用tagService添加标签后返回创建成功的响应。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TagController#addTag
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Tag'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/tags/{id}:
+    get:
+      tags:
+      - TagController
+      summary: getTag
+      description: 这是一个Spring MVC的GET请求处理方法，通过ID获取标签对象并返回HTTP 200响应。方法路径为"/{id}"，接受路径参数id，调用tagService查询后返回Tag对象。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TagController#getTag
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - TagController
+      summary: updateTag
+      description: 这是一个Spring Boot的PUT接口，用于更新标签。需要USER或ADMIN权限，接收标签ID和标签数据，返回更新后的标签信息。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TagController#updateTag
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Tag'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - TagController
+      summary: deleteTag
+      description: 删除标签API，需USER或ADMIN权限，接收ID参数，返回操作结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TagController#deleteTag
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/todos:
+    get:
+      tags:
+      - TodoController
+      summary: getAllTodos
+      description: 获取用户待办事项的分页列表，需USER权限，默认页码和大小由常量定义，返回分页响应及200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#getAllTodos
+      parameters:
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    post:
+      tags:
+      - TodoController
+      summary: addTodo
+      description: 这是一个Spring Boot的POST接口，需要USER角色权限，用于添加Todo项，返回创建成功的Todo和HTTP状态码201。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#addTodo
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Todo'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/todos/{id}:
+    get:
+      tags:
+      - TodoController
+      summary: getTodo
+      description: 这是一个Spring Boot控制器方法，使用GET请求通过ID获取待办事项，要求用户具有USER角色，返回HTTP 200状态码和待办事项数据。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#getTodo
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    put:
+      tags:
+      - TodoController
+      summary: updateTodo
+      description: 这是一个Spring Boot的PUT接口，用于更新待办事项。需要USER角色权限，接收ID和新待办事项数据，返回更新后的待办事项和200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#updateTodo
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.Todo'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - TodoController
+      summary: deleteTodo
+      description: 删除待办事项的API接口，需USER角色权限，接收ID参数，返回操作结果和成功状态。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#deleteTodo
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/todos/{id}/complete:
+    put:
+      tags:
+      - TodoController
+      summary: completeTodo
+      description: 这是一个Spring Boot的PUT接口，用于标记待办事项为完成状态。需要USER角色权限，接收ID参数并返回更新后的待办事项数据。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#completeTodo
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/todos/{id}/unComplete:
+    put:
+      tags:
+      - TodoController
+      summary: unCompleteTodo
+      description: 这是一个Spring Boot的PUT接口，用于将指定ID的待办事项标记为未完成，需要USER角色权限，返回操作后的待办事项数据。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.TodoController#unCompleteTodo
+      parameters:
+      - in: path
+        name: id
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int64
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/me:
+    get:
+      tags:
+      - UserController
+      summary: getCurrentUser
+      description: 获取当前用户信息接口，需USER权限，返回用户摘要及200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#getCurrentUser
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/checkUsernameAvailability:
+    get:
+      tags:
+      - UserController
+      summary: checkUsernameAvailability
+      description: 检查用户名可用性的API接口，通过GET请求传入用户名参数，返回用户身份可用性状态及HTTP状态码200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#checkUsernameAvailability
+      parameters:
+      - in: query
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/checkEmailAvailability:
+    get:
+      tags:
+      - UserController
+      summary: checkEmailAvailability
+      description: 检查邮箱可用性的API接口，通过用户服务验证邮箱是否可用，返回状态和结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#checkEmailAvailability
+      parameters:
+      - in: query
+        name: email
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}/profile:
+    get:
+      tags:
+      - UserController
+      summary: getUSerProfile
+      description: 这是一个Spring Boot的GET接口，通过用户名获取用户资料，返回HTTP 200状态码和用户资料数据。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#getUSerProfile
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}/posts:
+    get:
+      tags:
+      - UserController
+      summary: getPostsCreatedBy
+      description: 获取指定用户名的分页帖子列表，支持自定义页码和每页大小，默认使用预设值，返回分页响应及HTTP状态200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#getPostsCreatedBy
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}/albums:
+    get:
+      tags:
+      - UserController
+      summary: getUserAlbums
+      description: 获取用户相册的分页列表接口，路径参数为用户名，可选查询参数为页码和每页大小，默认值由常量定义，返回分页响应和状态码200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#getUserAlbums
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: query
+        name: page
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      - in: query
+        name: size
+        required: true
+        description: ''
+        schema:
+          type: integer
+          format: int32
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users:
+    post:
+      tags:
+      - UserController
+      summary: addUser
+      description: 这是一个Spring Boot的POST接口，需要ADMIN权限，用于添加用户并返回创建成功的响应。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#addUser
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}:
+    put:
+      tags:
+      - UserController
+      summary: updateUser
+      description: 这是一个Spring Boot的PUT接口，路径包含用户名参数，需要USER或ADMIN权限。它接收有效的用户数据，更新指定用户信息，返回更新后的用户数据和201状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#updateUser
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+    delete:
+      tags:
+      - UserController
+      summary: deleteUser
+      description: 删除用户接口，需USER或ADMIN权限，接收用户名参数，返回操作结果。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#deleteUser
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}/giveAdmin:
+    put:
+      tags:
+      - UserController
+      summary: giveAdmin
+      description: 这是一个Spring Boot的PUT接口，路径为"/{username}/giveAdmin"，需要ADMIN权限。它调用userService.giveAdmin方法授予用户管理员权限，并返回ApiResponse和HTTP
+        200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#giveAdmin
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/{username}/takeAdmin:
+    put:
+      tags:
+      - UserController
+      summary: takeAdmin
+      description: 这是一个Spring Boot的PUT接口，路径为"/{username}/takeAdmin"，需要ADMIN角色权限。功能是移除指定用户名的管理员权限，返回操作结果和HTTP状态码200。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#takeAdmin
+      parameters:
+      - in: path
+        name: username
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /api/users/setOrUpdateInfo:
+    put:
+      tags:
+      - UserController
+      summary: setAddress
+      description: 这是一个Spring Boot的PUT接口，路径为"/setOrUpdateInfo"，允许USER或ADMIN角色的用户更新个人信息。接收当前用户和验证后的请求体，返回更新后的用户资料和200状态码。
+      operationId: Spring-Boot-Blog-REST-API_com.sopromadze.blogapi.controller.UserController#setAddress
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.sopromadze.blogapi.payload.InfoRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+components:
+  schemas:
+    com.sopromadze.blogapi.payload.PagedResponse:
+      type: object
+      description: ''
+      properties:
+        content:
+          type: array
+          items:
+            type: object
+          description: 私有泛型列表变量content，存储类型为T的元素。
+        page:
+          type: integer
+          format: int32
+          description: 私有整型变量page，用于存储页码或页面编号。
+        size:
+          type: integer
+          format: int32
+          description: 私有整型变量size，用于存储大小信息。
+        totalElements:
+          type: integer
+          format: int64
+          description: 私有长整型变量，记录元素总数。
+        totalPages:
+          type: integer
+          format: int32
+          description: 私有整型变量totalPages，用于存储总页数。
+    com.sopromadze.blogapi.model.user.Geo:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 忽略JSON序列化的自增主键ID字段。
+        lat:
+          type: string
+          description: 数据库表字段映射：lat列对应String类型的lat变量。
+        lng:
+          type: string
+          description: 数据库表字段映射：lng对应私有字符串类型变量。
+        address:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.Address'
+          description: 这段代码定义了一个一对一关联关系，Address实体通过geo属性反向映射到当前实体。
+    com.sopromadze.blogapi.model.user.Address:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 代码定义了一个自增主键字段id，使用数据库自增策略生成。
+        street:
+          type: string
+          description: 数据库表字段映射：street对应私有字符串变量street。
+        suite:
+          type: string
+          description: 实体类字段suite，对应数据库列名suite，类型为String。
+        city:
+          type: string
+          description: 数据库表字段映射：city对应私有字符串变量city。
+        zipcode:
+          type: string
+          description: 数据库字段映射：zipcode对应私有字符串变量zipcode。
+        geo:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.Geo'
+          description: 一对一关联，级联所有操作，外键列为geo_id，关联Geo实体。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 一对一映射关系，由User对象的address属性维护关联。
+    com.sopromadze.blogapi.model.role.Role:
+      type: object
+      description: ''
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 使用JPA注解声明自增主键字段，ID由数据库自动生成。
+        name:
+          type: object
+          description: Java实体类字段注解：使用@Enumerated将枚举类型存储为字符串，@NaturalId标记为业务唯一标识，@Column指定数据库列名为name。
+    com.sopromadze.blogapi.model.Todo:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        title:
+          type: string
+          description: 字段title不能为空，对应数据库列名title，类型为String。
+        completed:
+          type: boolean
+          description: 数据库字段映射：completed布尔类型，对应表列名completed。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 这段代码定义了一个多对一关联关系，使用懒加载，通过user_id字段关联User实体。
+    com.sopromadze.blogapi.model.Photo:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        title:
+          type: string
+          description: 非空数据库字段title，类型为String。
+        url:
+          type: string
+          description: 字段url不能为空，对应数据库列名url，类型为String。
+        thumbnailUrl:
+          type: string
+          description: 字段thumbnailUrl不能为空，数据库列名为thumbnail_url，存储缩略图URL。
+        album:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.Album'
+          description: 这段代码定义了一个多对一关系，使用懒加载方式关联到Album实体，通过album_id字段进行连接。
+    com.sopromadze.blogapi.model.Album:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 代码定义了一个自动生成的长整型ID字段，使用数据库自增策略。
+        title:
+          type: string
+          description: 实体类字段：非空字符串title，对应数据库列名title。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 这段代码定义了一个多对一关系，使用懒加载，关联到名为user_id的字段，指向User实体。
+        photo:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Photo'
+          description: 一对多关系，关联字段为album，级联所有操作，自动删除孤儿记录。
+    com.sopromadze.blogapi.model.Category:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        name:
+          type: string
+          description: 数据库字段映射：name列对应私有字符串变量name。
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Post'
+          description: 一对多关联，由category字段映射，级联所有操作，自动移除孤儿记录。
+    com.sopromadze.blogapi.model.Comment:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        name:
+          type: string
+          description: 定义名为name的字符串字段，数据库列名为name，要求非空且长度在4到50之间。
+        email:
+          type: string
+          description: 数据库字段email，非空且需符合邮箱格式，长度限制4到50字符。
+        body:
+          type: string
+          description: 数据库字段名为body，要求非空且最小长度为10字符。
+        post:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.Post'
+          description: 这段代码定义了一个多对一关系，使用懒加载方式关联到Post实体，通过post_id字段进行外键连接。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 这段代码定义了一个多对一关系，使用懒加载，通过user_id字段关联User实体。
+    com.sopromadze.blogapi.model.Tag:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        name:
+          type: string
+          description: 数据库字段映射：name列对应私有字符串变量name。
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Post'
+          description: 定义多对多关系，关联表为post_tag，通过tag_id和post_id关联Post实体列表，忽略JSON序列化，立即加载。
+    com.sopromadze.blogapi.model.Post:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        title:
+          type: string
+          description: 数据库字段映射：title对应私有字符串变量title。
+        body:
+          type: string
+          description: 数据库字段映射：body列对应String类型body属性。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 多对一关联，懒加载，外键列名为user_id，关联User实体。
+        category:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.Category'
+          description: 多对一懒加载关联，外键列为category_id，指向Category实体。
+        comments:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Comment'
+          description: 该代码定义了一个与Comment实体的一对多关系，通过post字段映射，级联所有操作并自动移除孤儿数据。使用JsonIgnore避免序列化。
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Tag'
+          description: 多对多懒加载关联，通过中间表post_tag连接post_id和tag_id。
+    com.sopromadze.blogapi.model.user.Company:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        createdBy:
+          type: integer
+          format: int64
+          description: 字段createdBy，类型Long，不可更新，记录创建者信息。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy记录最后修改者ID，类型为Long。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键字段，使用自增策略生成唯一ID。
+        name:
+          type: string
+          description: 数据库字段映射：name列对应私有字符串变量name。
+        catchPhrase:
+          type: string
+          description: 数据库字段映射：私有字符串类型变量catchPhrase对应表中列名catch_phrase。
+        bs:
+          type: string
+          description: 数据库表字段映射，列名"bs"，类型String，私有变量bs。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 一对一关联，由User的company属性维护关联关系。
+    com.sopromadze.blogapi.model.user.User:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 实体创建时间字段，不可为空且不可更新，类型为Instant。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 实体类字段，使用@LastModifiedDate注解自动更新修改时间，@Column设置数据库列非空约束，Instant类型记录更新时间。
+        id:
+          type: integer
+          format: int64
+          description: 实体类主键ID，自增策略，数据库列名id，类型Long。
+        firstName:
+          type: string
+          description: 字段firstName，非空，数据库列名first_name，最大长度40。
+        lastName:
+          type: string
+          description: 字段lastName，非空，最大长度40，数据库列名last_name。
+        username:
+          type: string
+          description: 用户名字段，非空约束，数据库列名username，最大长度15字符。
+        password:
+          type: string
+          description: 字段password：非空字符串，最大长度100，仅写入JSON，数据库列名password。
+        email:
+          type: string
+          description: Java实体类字段email，使用注解确保非空、唯一、长度≤40、符合邮箱格式，映射到数据库列"email"。
+        address:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.Address'
+          description: 一对一关联，级联所有操作，自动删除孤儿数据，外键列为address_id。
+        phone:
+          type: string
+          description: 数据库表字段phone映射为字符串类型phone。
+        website:
+          type: string
+          description: 实体类字段website映射到数据库表的website列，类型为字符串。
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.role.Role'
+          description: 多对多关联，用户角色表，用户ID和角色ID关联。
+        todos:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Todo'
+          description: Java实体类字段，定义用户与待办事项的一对多关系，级联操作并自动移除孤儿条目，JSON序列化时忽略此字段。
+        albums:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Album'
+          description: Java实体类字段，定义用户与相册的一对多关系，级联操作并自动删除孤儿记录，JSON序列化时忽略此字段。
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Post'
+          description: Java实体类字段，使用@JsonIgnore忽略JSON序列化，@OneToMany定义一对多关系，关联Post对象，级联操作和孤儿删除。
+        comments:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Comment'
+          description: Java实体类中用户与评论的一对多关系，使用JsonIgnore忽略序列化，级联操作和孤儿删除。
+        company:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.Company'
+          description: 一对一关联，级联所有操作，自动删除孤儿实体，外键列为company_id。
+    com.sopromadze.blogapi.payload.request.AlbumRequest:
+      type: object
+      description: ''
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: 私有成员变量，类型为Instant，表示创建时间。
+        updatedAt:
+          type: string
+          format: date-time
+          description: 私有变量updatedAt，类型为Instant，表示更新时间戳。
+        createdBy:
+          type: integer
+          format: int64
+          description: 私有长整型变量，记录创建者ID。
+        updatedBy:
+          type: integer
+          format: int64
+          description: 字段updatedBy为长整型，记录最后更新者ID。
+        id:
+          type: integer
+          format: int64
+          description: 私有长整型ID字段。
+        title:
+          type: string
+          description: 声明一个私有的字符串类型变量title。
+        user:
+          $ref: '#/components/schemas/com.sopromadze.blogapi.model.user.User'
+          description: 私有用户对象变量。
+        photo:
+          type: array
+          items:
+            $ref: '#/components/schemas/com.sopromadze.blogapi.model.Photo'
+          description: 私有照片列表。
+    com.sopromadze.blogapi.payload.LoginRequest:
+      type: object
+      description: ''
+      properties:
+        usernameOrEmail:
+          type: string
+          description: 字段usernameOrEmail不能为空，用于存储用户名或邮箱。
+        password:
+          type: string
+          description: 密码字段，非空验证。
+    com.sopromadze.blogapi.payload.SignUpRequest:
+      type: object
+      description: ''
+      properties:
+        firstName:
+          type: string
+          description: 字段firstName：非空字符串，长度限制4到40字符。
+        lastName:
+          type: string
+          description: 字段lastName要求非空且长度在4到40字符之间。
+        username:
+          type: string
+          description: 用户名限制：非空且长度3-15字符。
+        email:
+          type: string
+          description: 验证邮箱字段：非空、长度不超过40、符合邮箱格式。
+        password:
+          type: string
+          description: 密码字段要求：非空且长度6到20字符。
+    com.sopromadze.blogapi.payload.CommentRequest:
+      type: object
+      description: ''
+      properties:
+        body:
+          type: string
+          description: 字段body不能为空且长度至少10字符。
+    com.sopromadze.blogapi.payload.PhotoRequest:
+      type: object
+      description: ''
+      properties:
+        title:
+          type: string
+          description: 代码定义了一个私有字符串变量title，要求非空且长度至少为3个字符。
+        url:
+          type: string
+          description: 代码定义了一个非空且最小长度为10的字符串变量url。
+        thumbnailUrl:
+          type: string
+          description: 该代码定义了一个非空且最小长度为10的字符串变量thumbnailUrl。
+        albumId:
+          type: integer
+          format: int64
+          description: 非空长整型专辑ID
+    com.sopromadze.blogapi.payload.PostRequest:
+      type: object
+      description: ''
+      properties:
+        title:
+          type: string
+          description: 代码定义了一个非空且最小长度为10的字符串类型私有变量title。
+        body:
+          type: string
+          description: 代码定义了一个非空字符串字段body，最小长度为50字符。
+        categoryId:
+          type: integer
+          format: int64
+          description: 非空长整型分类ID
+        tags:
+          type: array
+          items:
+            type: string
+          description: 私有字符串列表tags，用于存储标签信息。
+    com.sopromadze.blogapi.payload.InfoRequest:
+      type: object
+      description: ''
+      properties:
+        street:
+          type: string
+          description: 非空字符串字段，表示街道信息。
+        suite:
+          type: string
+          description: 非空字符串字段suite
+        city:
+          type: string
+          description: 代码定义了一个非空字符串变量city，使用@NotBlank注解确保其值不为空或仅含空格。
+        zipcode:
+          type: string
+          description: 字段zipcode不能为空，使用@NotBlank注解校验。
+        companyName:
+          type: string
+          description: 声明一个私有字符串变量companyName，用于存储公司名称。
+        catchPhrase:
+          type: string
+          description: 私有字符串变量，用于存储标语或口号。
+        bs:
+          type: string
+          description: 声明一个私有字符串变量bs。
+        website:
+          type: string
+          description: 声明一个私有字符串变量website。
+        phone:
+          type: string
+          description: 定义私有字符串类型变量phone。
+        lat:
+          type: string
+          description: 声明一个私有字符串变量lat。
+        lng:
+          type: string
+          description: 声明一个私有字符串变量lng。
